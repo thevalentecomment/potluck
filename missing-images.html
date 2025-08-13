@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en-GB" class="home">
+<head>
+
+<title>Potluck Home</title>
+<link rel="stylesheet" href="css/style.css">
+<meta name="viewport" content="width=device-width">
+<meta charset="utf-8">
+<!-- <link rel="icon" sizes="192x192" href="favicon.png"> -->
+<!-- <link rel="preload" href="https://api.sheety.co/ca5d019c-677f-4edc-b9d8-be4e81619389" as="fetch"> -->
+<script type="text/javascript" src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.3.1/jquery.min.js"></script>
+
+<script>
+  var projects = null
+
+  $(document).ready(function() {
+    $.getJSON('https://api.sheety.co/1c0331a8-9d4b-4bdc-9cc6-a0bdc7204392', function(data) {
+      projects = data;
+      for (var i = 0; i < projects.length; i++) {
+        if (projects[i].hero) {
+          let image = document.createElement('img')
+              image.src = 'images/' + projects[i].hero
+          document.querySelector('.images').appendChild(image)
+
+          image.addEventListener('load', function() {
+            this.remove()
+          })
+          image.addEventListener('error', function() {
+            document.querySelector('.text').innerText += this.src.replace(/%20/g, " ") + '\n'
+            this.remove()
+          })
+        }
+      }
+    })
+  })
+
+  projects = null
+
+  $(document).ready(function() {
+    $.getJSON('https://api.sheety.co/ca5d019c-677f-4edc-b9d8-be4e81619389', function(data) {
+      projects = data;
+      for (var i = 0; i < projects.length; i++) {
+        if (projects[i].hero) {
+          let image = document.createElement('img')
+              image.src = 'images/' + projects[i].hero
+          document.querySelector('.images').appendChild(image)
+
+          image.addEventListener('load', function() {
+            this.remove()
+          })
+          image.addEventListener('error', function() {
+            document.querySelector('.text').innerText += this.src.replace(/%20/g, " ") + '\n'
+            this.remove()
+          })
+        }
+      }
+    })
+  })
+</script>
+
+<style>
+  img {
+    opacity: 0;
+  }
+</style>
+
+</head>
+
+<body>
+
+  <div class="text"></div>
+  <div class="images"></div>
+
+</body>
+
+
+
+<script>
+
+</script>
+
+<noscript>
+</noscript>
+
+</body>
+</html>

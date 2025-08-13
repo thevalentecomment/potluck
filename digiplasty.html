@@ -1,0 +1,271 @@
+<!doctype html>
+<html lang="en-GB" class="project-page">
+<head>
+
+  <title>Digiplasty by Nina Aragón</title>
+  <link rel="stylesheet" href="css/style.css">
+  <meta name="viewport" content="width=device-width">
+  <meta charset="utf-8">
+  <link rel="preload" href="https://api.sheety.co/ca5d019c-677f-4edc-b9d8-be4e81619389" as="fetch">
+  <script src="base.js"></script>
+  <script type="text/javascript" src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.3.1/jquery.min.js"></script>
+
+  <link rel="icon" sizes="192x192" href="assets/potluckicon.png">
+  <link rel="canonical" href="https://potluckk.netlify.com">
+  <meta name="og:url" content="https://potluckk.netlify.com"/>
+  <meta name="og:type" content="website"/>
+  <meta name="og:title" content="Potluck"/>
+  <meta name="og:image" content="assets/potluckicon.png"/>
+  <meta name="og:site_name" content="Potluck"/>
+  <meta name="og:description" content="Creative cooperative to pursue passion projects"/>
+
+  <!-- Developed by David Valente davidvalente.netlify.com -->
+
+  <style>
+    .header-container .members .container:nth-of-type(1) .image {
+      background-image: url('images/52859709_10157001960234719_7927948087211851776_n.jpg');
+    }
+    .header-container .members .container:nth-of-type(2) .image {
+      background-image: url('images/44520857_746213625715680_1339566472459976704_n.jpg');
+    }
+    .header-container .members .container:nth-of-type(3) .image {
+      background-image: url('images/IMG_9416__.jpg');
+    }
+    .header-container .members .container:nth-of-type(4) .image {
+      background-image: url('images/22154530_10210853909371430_2438879955348675419_n.jpg');
+    }
+  </style>
+
+  <script>
+    var projects = null
+    var random = []
+    var increment = 1
+    var counter = 0
+
+    $(document).ready(function() {
+      $.getJSON('https://api.sheety.co/1c0331a8-9d4b-4bdc-9cc6-a0bdc7204392', function(data) {
+          projects = data;
+
+          for (var i = 0; i < projects.length; i++) {
+            if (projects[i].title == 'Digiplasty') {
+             let members = projects[i].members.split(',')
+             for (var i = 0; i < members.length; i++) {
+              let container = document.createElement('div')
+              container.classList.add('container')
+              let image = document.createElement('div')
+              image.classList.add('image')
+              let initials = document.createElement('div')
+              initials.classList.add('initials')
+              initials.innerText = members[i]
+              container.appendChild(image)
+              container.appendChild(initials)
+              document.querySelector('.header-container .members').appendChild(container)
+            }
+          }
+        }
+
+        do {
+          let a = Math.floor(Math.random() * Math.floor(projects.length))
+          if (!random.includes(a) && projects[a].status !== '100%' && increment < 30) {
+            let item = document.createElement('div')
+            item.classList.add('item')
+            let image = document.createElement('img')
+            image.classList.add('image')
+            image.src = 'images/' + projects[a].hero
+            let title = document.createElement('div')
+            title.classList.add('title')
+            title.innerText = projects[a].title
+
+            item.appendChild(image)
+            item.appendChild(title)
+
+            document.querySelector('.suggested-projects .item-container').appendChild(item)
+            random.push(a)
+            counter++
+          }
+
+          increment++
+        } while (counter < 3)
+      })
+    })
+  </script>
+
+</head>
+
+<body>
+
+  <div class="pl-wrapper">
+
+    <header>
+      <nav></nav>
+    </header>
+
+    <div class="header-container">
+      <div class="name">Digiplasty</div>
+      <!-- <div class="owner">AJ Knight</div> -->
+      <div class="category">Moving Image</div>
+      <div class="location">
+        <div class="city">London</div>
+        <div class="country">UK</div>
+      </div>
+      <div class="members">
+
+      </div>
+    </div>
+
+    <div class="status-container">
+      <div class="about">
+        <div class="text">A satirical digital project on homogeneous Asian beauty standards and their obsession for beauty apps like Meitu.</div>
+        <div class="ctas">
+          <button class="CTA">Back this project</button>
+          <button class="CTA">Join this project</button>
+        </div>
+      </div>
+      <div class="status">
+        <div class="progress-container collaborators">
+          <h2>Collaborators</h2>
+          <div class="progress">
+            <div class="bar" style="width: 60%"></div>
+          </div>
+        </div>
+        <div class="progress-container">
+          <h2>Funding</h2>
+          <div class="progress">
+            <div class="bar" style="width: 80%"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="hero-container">
+      <div class="hero">
+ <!--        <div class="text">
+          <div class="date">01/04</div>
+          <div class="caption">AJ Knight<br>Los Angeles, 2019</div>
+        </div> -->
+        <div class="image">
+          <img src="images/Screen Shot 2019-05-22 at 12.59.19.png">
+        </div>
+      </div>
+    </div>
+
+    <div class="about-container">
+      <div class="title">About</div>
+      <div class="text">
+        <p>This video looks to celebrate self-representation, and individualism. The digital age has opened us to another world that we hardly believed could influence us so completely: Social media is both a joy and a curse of the 21st century. The pressure to keep up with images of beauty online causes a lot of unhappiness is not about wearing too much makeup or too much photoshop on the images. Especially in Asia, beauty standards are becoming increasingly unrealistic, and harder and harder to reach.</p>
+
+        <p>Beauty may be a superficial "thing" and may not see eye to eye with traditional values, but it affects us all; today more than ever, because we live in the Age of Media where our visual landscape changes in seconds and our first reaction to people is sometimes our last. Given this reality, the so-called “triviality” of beauty suddenly seems not so trivial after all. No longer is beauty limited to a pretty face or a pretty picture: beauty has come to personify and reflect the social and cultural issues of our present day.</p>
+
+        <p>This is an open project and we hope to include as many of you guys as possible! I’m really inspired by the work of Director Satoshi Kon. I wan</p>
+      </div>
+    </div>
+
+    <div class="feedback-container">
+      <div class="inner">
+        <div class="title">
+          <div class="primary">Feedback</div>
+          <div class="secondary">We’d love to hear your opinion</div>
+        </div>
+        <div class="form">
+          <form name="feedback" netlify action="/form-success.html">
+            <textarea name="feedback" placeholder="Write here…"></textarea>
+            <button type="submit">Send</button>
+          </form>
+        </div>
+      </div>
+    </div>
+
+    <div class="updates-container">
+      <div class="updates-title">Updates</div>
+      <div class="timeline">
+
+        <div class="update">
+          <div class="date">
+            <div class="text">
+              <div class="time">12/04/2019</div>
+              <div class="name">Added by Calvin Cho</div>
+            </div>
+          </div>
+          <div class="content">
+            <div class="title">Just to give you guys an idea, here’s the initial storyboard for the film.</div>
+            <img src="images/digiplasty_update.jpg" class="image">
+          </div>
+        </div>
+
+        <div class="update">
+          <div class="date">
+            <div class="text">
+              <div class="time">16/04/2019</div>
+              <div class="name">Added by Sienna Lam</div>
+            </div>
+          </div>
+          <div class="content">
+            <div class="title">Doing a live test with the makeup and props.</div>
+            <img src="images/digiplasty_update2.jpg" class="image">
+          </div>
+        </div>
+
+        <div class="update">
+          <div class="date">
+            <div class="text">
+              <div class="time">24/04/2019</div>
+              <div class="name">Added by Eric Yang</div>
+            </div>
+          </div>
+          <div class="content">
+            <div class="title">Hey guys, I joined the team to work on adding motion graphics.</div>
+            <video controls class="image">
+              <source src="images/video-1558510961.mp4" type="video/mp4" class="image">
+            </video>
+          </div>
+        </div>
+
+        <div class="update">
+          <div class="date">
+            <div class="text">
+              <div class="time">02/05/2019</div>
+              <div class="name">Added by Calvin Cho</div>
+            </div>
+          </div>
+          <div class="content">
+            <div class="title">I’ve been working on some dysmorphic camera filters. I’ll release these when the film is done!</div>
+            <img src="images/digiplasty_update3.jpg" class="image">
+          </div>
+        </div>
+
+        <div class="update">
+          <div class="date">
+            <div class="text">
+              <div class="time">12/05/2019</div>
+              <div class="name">Added by Nina</div>
+            </div>
+          </div>
+          <div class="content">
+            <div class="title">Here’s a sneak peek of the segment I self-directed and shot.</div>
+            <video controls class="image">
+              <source src="images/Nina_send.mp4" type="video/mp4" class="image">
+            </video>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <div class="suggested-projects">
+      <h2>More live Projects to support</h2>
+      <div class="item-container"></div>
+    </div>
+
+
+    <footer></footer>
+
+  </div>
+
+  <script>
+  </script>
+
+  <noscript>
+  </noscript>
+
+</body>
+</html>

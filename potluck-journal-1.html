@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="en-GB" class="product-page">
+<head>
+
+<title>Potluck Journal #1</title>
+<link rel="stylesheet" href="css/style.css">
+<meta name="viewport" content="width=device-width">
+<meta charset="utf-8">
+<link rel="preload" href="https://api.sheety.co/1c0331a8-9d4b-4bdc-9cc6-a0bdc7204392" as="fetch">
+<script src="base.js"></script>
+<script type="text/javascript" src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.3.1/jquery.min.js"></script>
+
+<link rel="icon" sizes="192x192" href="assets/potluckicon.png">
+<link rel="canonical" href="https://potluckk.netlify.com">
+<meta name="og:url" content="https://potluckk.netlify.com"/>
+<meta name="og:type" content="website"/>
+<meta name="og:title" content="Potluck"/>
+<meta name="og:image" content="assets/potluckicon.png"/>
+<meta name="og:site_name" content="Potluck"/>
+<meta name="og:description" content="Creative cooperative to pursue passion projects"/>
+
+<!-- Developed by David Valente davidvalente.netlify.com -->
+
+<script>
+  var projects = null
+
+  function select(i) {
+    return document.querySelector(i)
+  }
+
+  $(document).ready(function() {
+    $.getJSON('https://api.sheety.co/ca5d019c-677f-4edc-b9d8-be4e81619389', function(data) {
+      projects = data;
+      for (var i = 0; i < projects.length; i++) {
+        if (projects[i].name == 'Potluck Journal #1') {
+          select('.product .image img').src = 'images/' + projects[i].hero
+          select('.product .text').innerText = projects[i].description
+          select('.product .price').innerText = projects[i].price
+        }
+
+        if (projects[i].owner == 'Potluck' && projects[i].name !== 'Potluck Journal #1') {
+          let item = document.createElement('div')
+              item.classList.add('item')
+          let image = document.createElement('img')
+              image.classList.add('image')
+              image.src = 'images/' + projects[i].hero
+          let owner = document.createElement('div')
+              owner.classList.add('owner')
+              owner.innerText = projects[i].owner
+          // let description = document.createElement('div')
+          //     description.classList.add('description')
+          //     description.innerText = projects[i].description
+          let price = document.createElement('div')
+              price.classList.add('price')
+              price.innerText = projects[i].price || 'priceless'
+
+          item.appendChild(image)
+          item.appendChild(owner)
+          // item.appendChild(description)
+          item.appendChild(price)
+
+          document.querySelector('.other-products .item-container').appendChild(item)
+
+        }
+      }
+    })
+  })
+</script>
+
+</head>
+
+<body>
+
+  <div class="pl-wrapper">
+
+    <header>
+      <nav></nav>
+    </header>
+
+    <div class="product">
+      <div class="image">
+        <img src="">
+      </div>
+      <div class="description">
+        <div class="text"></div>
+        <div class="price"></div>
+        <button class="add-to-cart">Add to cart</button>
+      </div>
+    </div>
+
+    <div class="other-products">
+      <h2>Other items by the same creator</h2>
+      <div class="item-container"></div>
+    </div>
+
+
+    <footer></footer>
+
+  
+
+  </div>
+
+<script>
+</script>
+
+<noscript>
+</noscript>
+
+</body>
+</html>

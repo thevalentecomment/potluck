@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="en-GB" class="search">
+<head>
+
+<title>Search Potluck</title>
+<link rel="stylesheet" href="css/style.css">
+<meta name="viewport" content="width=device-width">
+<meta charset="utf-8">
+<script src="base.js"></script>
+<link rel="preload" href="https://api.sheety.co/ca5d019c-677f-4edc-b9d8-be4e81619389" as="fetch">
+<script type="text/javascript" src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.3.1/jquery.min.js"></script>
+
+<link rel="icon" sizes="192x192" href="assets/potluckicon.png">
+<link rel="canonical" href="https://potluckk.netlify.com">
+<meta name="og:url" content="https://potluckk.netlify.com"/>
+<meta name="og:type" content="website"/>
+<meta name="og:title" content="Potluck"/>
+<meta name="og:image" content="assets/potluckicon.png"/>
+<meta name="og:site_name" content="Potluck"/>
+<meta name="og:description" content="Creative cooperative to pursue passion projects"/>
+
+<!-- Developed by David Valente davidvalente.netlify.com -->
+
+<script>
+  var projects = null
+  var results = []
+
+  $(document).ready(function() {
+    $.getJSON('https://api.sheety.co/1c0331a8-9d4b-4bdc-9cc6-a0bdc7204392', function(data) {
+	      projects = data;
+	      for (var i = 0; i < projects.length; i++) {
+	      	let item = document.createElement('div')
+				item.classList.add('item')
+				item.setAttribute('pl-category', projects[i].category)
+				if (projects[i].title) {
+					item.setAttribute('pl-title', projects[i].title.toString().toLowerCase() || 'No title')
+				} else {
+					item.setAttribute('pl-title', 'No title')
+				}
+				if (projects[i].description) {
+					item.setAttribute('pl-description', projects[i].description.toString().toLowerCase() || 'No description')
+				} else {
+					item.setAttribute('pl-description', 'No description')
+				}
+			let image_container = document.createElement('div')
+				image_container.classList.add('image-container')
+			let image = document.createElement('img')
+				image.classList.add('image')
+				image.src = 'images/' + projects[i].hero
+				image_container.appendChild(image)
+			let title = document.createElement('div')
+				title.classList.add('title')
+				title.innerText = projects[i].title || 'No title'
+			let description = document.createElement('div')
+				description.classList.add('description')
+				description.innerText = projects[i].description || 'No description'
+
+			item.appendChild(image_container)
+			item.appendChild(title)
+			item.appendChild(description)
+
+			document.querySelector('.results').appendChild(item)
+			results.push(item)
+
+			if (projects[i].title == 'Digiplasty') {
+			  item.addEventListener('click', function() {
+			    window.location.href = 'digiplasty.html'
+			  })
+			}
+			if (projects[i].title == 'National Gymnastics') {
+				item.addEventListener('click', function() {
+					window.location.href = 'national-gymnastics.html'
+				})
+			}
+			if (projects[i].title == 'Hong Kong: Hip-hop and Rebellious Youth') {
+				item.addEventListener('click', function() {
+					window.location.href = 'hip-hop-and-rebellious-youth.html'
+				})
+			}
+			if (projects[i].title == 'Elements') {
+				item.addEventListener('click', function() {
+					window.location.href = 'elements-ashley-yang.html'
+				})
+			}
+	      }
+      })
+
+    })
+</script>
+
+
+</head>
+
+<body>
+
+	<div class="pl-wrapper">
+
+		<header>
+		  <nav></nav>
+		</header>
+
+		<div class="search-field-container">
+			<input type="search" placeholder="Search" autofocus>
+		</div>
+
+		<div class="results">
+			
+		</div>
+
+		<footer></footer>
+
+	</div>
+
+<script>
+
+	document.querySelector('input[type="search"]').addEventListener('input', function() {
+		let query = document.querySelector('input[type="search"]').value
+		query = query.toString()
+		query = query.toLowerCase()
+		for (var i = 0; i < results.length; i++) {
+			if (query.length > 0) {
+				if (results[i].getAttribute('pl-title').includes(query) || results[i].getAttribute('pl-description').includes(query)) {
+					results[i].classList.add('visible')
+				} else {
+					results[i].classList.remove('visible')
+				}
+			} else {
+				results[i].classList.remove('visible')
+			}
+		}
+	})
+
+</script>
+
+<noscript>
+</noscript>
+
+</body>
+</html>

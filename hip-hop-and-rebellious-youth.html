@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="en-GB" class="project-page">
+<head>
+
+<title>Potluck Hip-hop and Rebellious Youth by Martus Chai</title>
+<link rel="stylesheet" href="css/style.css">
+<meta name="viewport" content="width=device-width">
+<meta charset="utf-8">
+<link rel="preload" href="https://api.sheety.co/ca5d019c-677f-4edc-b9d8-be4e81619389" as="fetch">
+<script src="base.js"></script>
+<script type="text/javascript" src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.3.1/jquery.min.js"></script>
+<script src="turn.min.js"></script>
+
+<link rel="icon" sizes="192x192" href="assets/potluckicon.png">
+<link rel="canonical" href="https://potluckk.netlify.com">
+<meta name="og:url" content="https://potluckk.netlify.com"/>
+<meta name="og:type" content="website"/>
+<meta name="og:title" content="Potluck"/>
+<meta name="og:image" content="assets/potluckicon.png"/>
+<meta name="og:site_name" content="Potluck"/>
+<meta name="og:description" content="Creative cooperative to pursue passion projects"/>
+
+<!-- Developed by David Valente davidvalente.netlify.com -->
+
+<script>
+  var projects = null
+  var random = []
+  var increment = 1
+  var counter = 0
+
+  $(document).ready(function() {
+    $.getJSON('https://api.sheety.co/1c0331a8-9d4b-4bdc-9cc6-a0bdc7204392', function(data) {
+      projects = data;
+
+      do {
+        let a = Math.floor(Math.random() * Math.floor(projects.length))
+        if (!random.includes(a) && projects[a].status == '100%' && increment < 30) {
+          let item = document.createElement('div')
+              item.classList.add('item')
+          let image = document.createElement('img')
+              image.classList.add('image')
+              image.src = 'images/' + projects[a].hero
+          let title = document.createElement('div')
+              title.classList.add('title')
+              title.innerText = projects[a].title
+
+          item.appendChild(image)
+          item.appendChild(title)
+
+          document.querySelector('.suggested-projects .item-container').appendChild(item)
+          random.push(a)
+          counter++
+        }
+
+        increment++
+      } while (counter < 3)
+    })
+
+    $("#flipbook").turn({
+      width: 424*2,
+      height: 600,
+      autoCenter: true,
+      acceleration: true
+    });
+
+    $("#flipbook").bind("turning", function(event, page, view) {
+      $('.pdf .key').text(page)
+    });
+
+  })
+
+  
+</script>
+
+</head>
+
+<body>
+
+  <div class="pl-wrapper">
+
+    <header>
+      <nav></nav>
+    </header>
+
+    <div class="header-container">
+      <div class="name">Hong Kong: Hip-hop and Rebellious Youth</div>
+      <div class="owner">Martus Chai </div>
+      <div class="category">Publication</div>
+    </div>
+
+    <div class="hero-container">
+      <div class="hero">
+        <div class="pdf">
+          <div class="index">
+            <span>(<span class="key">1</span>/<span class="total">100</span>)</span>
+          </div>
+          <div id="flipbook"></div>
+          <div class="button-container">
+            <button class="flipbook-previous flipbook-button" onclick='$("#flipbook").turn("previous")'>←</button>
+            <button class="flipbook-next flipbook-button" onclick='$("#flipbook").turn("next")'>→</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="about-container">
+      <div class="title">About</div>
+      <div class="text">
+        <p>“大龍鳳” (Dai Lung Fung) - meaning of the Chinese Dragon and Phoenix, is also a common phrase for causing a scene and being uncompromising. Inspired by a one-off Hong Kong Underground Hip Hop party live in London in the summer of 2018, this zine pays homage to the artists that played on that night - exploring their roots and what they stand for. It comprises of photography I took from the gig itself alongside local scenery of Hong Kong, as wells as lookbook shots of the fan-made merchandise I created.This is the spirit of  Hong Kong youth.</p>
+
+        <p>This zine features 3 main artists: Fotan Laiki, Youngqueenz and N.O.L.Y. Taking their music and their hometown, Hong Kong, as a starting point, I explored the nitty gritty authentic side of Hong Kong. By studying the locations shown in their music videos, I was introduced the hidden gems of local Hong Kong. I further gathered some archival interviews from the artists to hear what they have to say about being a Hip Hop artists in Hong Kong.</p>
+      </div>
+    </div>
+
+    <div class="suggested-projects">
+      <h2>Suggested Projects</h2>
+      <div class="item-container"></div>
+    </div>
+
+
+    <footer></footer>
+
+  </div>
+
+<script>
+  for (var i = 1; i <= 100; i++) {
+    let page = document.createElement('div')
+        page.classList.add('page')
+    let img = document.createElement('img')
+        img.src = 'images/print-zine/' + i + '.jpg'
+        page.appendChild(img)
+    document.querySelector('#flipbook').appendChild(page)
+  }
+
+  window.addEventListener('keydown', function(e) {
+    if (e.keyCode == '39') { //right
+      $("#flipbook").turn("next")
+    } else if (e.keyCode == '37') { // left
+      $("#flipbook").turn("previous")
+    }
+  })
+</script>
+
+<noscript>
+</noscript>
+
+</body>
+</html>

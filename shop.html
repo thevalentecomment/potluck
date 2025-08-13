@@ -1,0 +1,167 @@
+<!doctype html>
+<html lang="en-GB" class="shop">
+<head>
+
+<title>Potluck Shop</title>
+<link rel="stylesheet" href="css/style.css">
+<meta name="viewport" content="width=device-width">
+<meta charset="utf-8">
+<link rel="preload" href="https://api.sheety.co/1c0331a8-9d4b-4bdc-9cc6-a0bdc7204392" as="fetch">
+<script src="base.js"></script>
+<script type="text/javascript" src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.3.1/jquery.min.js"></script>
+
+<link rel="icon" sizes="192x192" href="assets/potluckicon.png">
+<link rel="canonical" href="https://potluckk.netlify.com">
+<meta name="og:url" content="https://potluckk.netlify.com"/>
+<meta name="og:type" content="website"/>
+<meta name="og:title" content="Potluck"/>
+<meta name="og:image" content="assets/potluckicon.png"/>
+<meta name="og:site_name" content="Potluck"/>
+<meta name="og:description" content="Creative cooperative to pursue passion projects"/>
+
+<!-- Developed by David Valente davidvalente.netlify.com -->
+
+<script>
+  var projects = null
+  var categories = []
+
+  $(document).ready(function() {
+    $.getJSON('https://api.sheety.co/ca5d019c-677f-4edc-b9d8-be4e81619389', function(data) {
+      projects = data;
+      for (var i = 0; i < projects.length; i++) {
+        if (projects[i].category) {categories.push(projects[i].category)}
+        let item = document.createElement('div')
+            item.classList.add('item')
+            item.setAttribute('pl-category', projects[i].category)
+        let image_container = document.createElement('div')
+            image_container.classList.add('image-container')
+        let image = document.createElement('img')
+            image.classList.add('image')
+            image.src = 'images/' + projects[i].hero
+        image_container.appendChild(image)
+        let name = document.createElement('div')
+            name.classList.add('name')
+            name.innerText = projects[i].name || 'No name'
+        // let description = document.createElement('div')
+        //     description.classList.add('description')
+        //     description.innerText = projects[i].description || 'No description'
+        let price = document.createElement('div')
+            price.classList.add('price')
+            price.innerText = projects[i].price || 'priceless'
+
+        item.appendChild(image_container)
+        item.appendChild(name)
+        // item.appendChild(description)
+        item.appendChild(price)
+
+        document.querySelector('.shop-content').appendChild(item)
+
+        if (projects[i].name == 'Potluck Journal #1') {
+          item.addEventListener('click', function() {
+            window.location.href = "potluck-journal-1.html"
+          })
+        }
+
+      }
+
+      categories = removeDups(categories)
+
+      for (var i = 0; i < categories.length; i++) {
+        let label = document.createElement('label')
+        let checkbox = document.createElement('input')
+            checkbox.type = 'checkbox'
+            checkbox.setAttribute('pl-checked', categories[i].replace(/ /g,''))
+        let span = document.createElement('span')
+            span.innerText = categories[i]
+        label.appendChild(checkbox)
+        label.appendChild(span)
+        label.addEventListener('click', function() { filterDOM() })
+        document.querySelector('.filter-container .filters').appendChild(label)
+      }
+    })
+
+    $(window).bind('mousewheel', function(event) {
+      if (event.originalEvent.wheelDelta >= 0) {
+        $('.filter-container').removeClass('hide')
+      }
+      else {
+        $('.filter-container').addClass('hide')
+      }
+    });
+
+  })
+
+  function removeDups(names) {
+    let unique = {};
+    names.forEach(function(i) {
+      if(!unique[i]) {
+        unique[i] = true;
+      }
+    });
+    return Object.keys(unique);
+  }
+</script>
+
+</head>
+
+<body>
+
+  <div class="pl-wrapper">
+
+    <header>
+      <nav></nav>
+      <div class="filter-container">
+        <div class="filters"></div>
+      </div>
+    </header>
+
+    <div class="shop-content">
+      
+    </div>
+
+    <footer></footer>
+
+  </div>
+
+<script>
+
+  function filterDOM() {
+    let checkedItems = []
+    let checked = document.querySelectorAll('.filters input:checked + span')
+    for (var i = 0; i < checked.length; i++) {
+      checkedItems.push(checked[i].innerText.toString())
+    }
+    let items = document.querySelectorAll('.shop-content .item')
+    console.log(items)
+
+    for (var i = 0; i < items.length; i++) {
+      items[i].style.display = 'none'
+      items[i].classList.remove('new')
+    }
+
+    if (checked.length == 0) {
+      for (var i = 0; i < items.length; i++) {
+        items[i].style.display = 'block'
+        items[i].classList.add('new')
+      }
+      return;
+    }
+
+    for (var i = 0; i < checkedItems.length; i++) {
+      for (var j = 0; j < items.length; j++) {
+        if (checkedItems[i] == items[j].getAttribute('pl-category')) {
+          items[j].style.display = 'block'
+          items[i].classList.add('new')
+          console.log(checkedItems[i] + items[j].getAttribute('pl-category'))
+        }
+      }
+    }
+
+  }
+</script>
+
+<noscript>
+</noscript>
+
+</body>
+</html>

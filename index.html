@@ -1,0 +1,184 @@
+<!doctype html>
+<html lang="en-GB" class="home">
+<head>
+
+<title>Potluck Home</title>
+<link rel="stylesheet" href="css/style.css">
+<meta name="viewport" content="width=device-width">
+<meta charset="utf-8">
+<link rel="preload" href="https://api.sheety.co/ea2d46d92cf12ce9dba3c1a834c12f15/one/sheet1" as="fetch">
+<script src="base.js"></script>
+<script type="text/javascript" src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.3.1/jquery.min.js"></script>
+
+<link rel="icon" sizes="192x192" href="assets/potluckicon.png">
+<link rel="canonical" href="https://potluckk.netlify.com">
+<meta name="og:url" content="https://potluckk.netlify.com"/>
+<meta name="og:type" content="website"/>
+<meta name="og:title" content="Potluck"/>
+<meta name="og:image" content="assets/potluckicon.png"/>
+<meta name="og:site_name" content="Potluck"/>
+<meta name="og:description" content="Creative cooperative to pursue passion projects"/>
+
+<!-- Developed by David Valente davidvalente.netlify.com -->
+
+<script>
+  var projects = null
+
+  $(document).ready(function() {
+    $.getJSON('https://api.sheety.co/ea2d46d92cf12ce9dba3c1a834c12f15/one/sheet1', function(data) {
+      projects = data;
+      for (var i = 0; i < projects.length; i++) {
+        if (projects[i].featured && document.querySelectorAll('.featured-container .project').length < 5) {
+          let container = document.createElement('div')
+              container.classList.add('project')
+          let text = document.createElement('div')
+              text.classList.add('text')
+          let background = document.createElement('div')
+              background.classList.add('background')
+              background.style.backgroundImage = 'url(images/' + projects[i].hero + ')'
+          let image = document.createElement('img')
+              image.src = 'images/' + projects[i].hero
+          let category = document.createElement('div')
+              category.classList.add('category')
+              category.innerText = '/' + projects[i].category
+          let title = document.createElement('div')
+              title.classList.add('title')
+              title.innerText = projects[i].title
+          let description = document.createElement('div')
+              description.classList.add('description')
+              description.innerText = projects[i].description
+          let progress = document.createElement('div')
+              progress.classList.add('progress')
+          let bar = document.createElement('div')
+              bar.classList.add('bar')
+              bar.style.width = projects[i].status || '0%'
+              progress.appendChild(bar)
+
+          container.appendChild(image)
+          text.appendChild(background)
+          text.appendChild(category)
+          text.appendChild(title)
+          text.appendChild(description)
+          text.appendChild(progress)
+
+          document.querySelector('.featured-container').appendChild(container)
+          document.querySelector('.featured-container .project:nth-of-type(1)').appendChild(text)
+
+          if (projects[i].title == 'Digiplasty') {
+            container.addEventListener('click', function() {
+              window.location.href = 'digiplasty.html'
+            })
+          }
+
+        }
+      }
+
+
+      document.querySelector('.featured-container .project:nth-of-type(2)').addEventListener('mouseover', function() {
+        document.querySelector('.featured-container .project:nth-of-type(1) .text:nth-of-type(2)').classList.add('rollover')
+      })
+      document.querySelector('.featured-container .project:nth-of-type(2)').addEventListener('mouseout', function() {
+        document.querySelector('.featured-container .project:nth-of-type(1) .text:nth-of-type(2)').classList.remove('rollover')
+      })
+
+      document.querySelector('.featured-container .project:nth-of-type(3)').addEventListener('mouseover', function() {
+        document.querySelector('.featured-container .project:nth-of-type(1) .text:nth-of-type(3)').classList.add('rollover')
+      })
+      document.querySelector('.featured-container .project:nth-of-type(3)').addEventListener('mouseout', function() {
+        document.querySelector('.featured-container .project:nth-of-type(1) .text:nth-of-type(3)').classList.remove('rollover')
+      })
+
+      document.querySelector('.featured-container .project:nth-of-type(4)').addEventListener('mouseover', function() {
+        document.querySelector('.featured-container .project:nth-of-type(1) .text:nth-of-type(4)').classList.add('rollover')
+      })
+      document.querySelector('.featured-container .project:nth-of-type(4)').addEventListener('mouseout', function() {
+        document.querySelector('.featured-container .project:nth-of-type(1) .text:nth-of-type(4)').classList.remove('rollover')
+      })
+
+      document.querySelector('.featured-container .project:nth-of-type(5)').addEventListener('mouseover', function() {
+        document.querySelector('.featured-container .project:nth-of-type(1) .text:nth-of-type(5)').classList.add('rollover')
+      })
+      document.querySelector('.featured-container .project:nth-of-type(5)').addEventListener('mouseout', function() {
+        document.querySelector('.featured-container .project:nth-of-type(1) .text:nth-of-type(5)').classList.remove('rollover')
+      })
+
+    })
+  })
+</script>
+
+</head>
+
+<body>
+
+  <div class="pl-wrapper">
+
+    <header>
+      <nav></nav>
+    </header>
+
+    <div class="featured-container">
+      <h2>Featured Live Projects</h2>
+    </div>
+
+    <div class="about-container">
+      <h2>About little about Potluck</h2>
+      <div class="about">
+        <div class="text">Potluck is essentially a creative cooperative that enables commercial creatives, freelancers, and other 'industry natives' to pursue their passion projects. A digital and physical place, it seeks to foster creativity outside of your 9 to 5. It all revolves around the idea that not every great idea has a client willing to pay for it.
+
+Join us and unleash your creative passions, unshackled by client briefs and support fellow creatives in pursuing their own!
+      </div>
+        <div class="image">
+          <img src="images/Fosbury-Sons-Boitsfort-Stylepark.jpg">
+        </div>
+      </div>
+    </div>
+
+    <div class="membership-container">
+      <div class="inner">
+        <h2>How We Work</h2>
+        <p>As a social enterprise, Potluck operates transparently. Below is an outline of how Potluck operates.</p>
+        <h3>Our Core Revenue Stream</h3>
+        <h4>Membership Fees</h4>
+        <p>Become a Potluck Patron for £120/yr. or £10/mo*. Just for reference, Adobe Creative Cloud costs £600/yr.</p>
+        <p>There are significant benefits and privileges to becoming a Potluck Patron.</p>
+        <ul>
+          <li><span class="arrow"></span> Full access to the community of creatives, for networking and inspiration.</li>
+          <li><span class="arrow"></span> Publishing a project on the platform, to recruit creative collaborators.</li>
+          <li><span class="arrow"></span> Potluck is a cooperative and as a patron, you also become a part-owner.</li>
+        </ul>
+        <h4>Commission Fees</h4>
+        <p>Potluck Patrons are also provided a platform and facilitation for securing funds or financing (e.g. crowdfunding) for a project. For this service, Potluck charges a 5% commission based on the value of funding generated. </p>
+        <h3>Our Collateral Revenue Stream</h3>
+        <p>To generate additional revenue streams, Potluck will also explore:</p>
+        <ul>
+          <li><span class="arrow"></span> An e-Commerce platform for selling creative output, for which a 5% commission is also charged.</li>
+          <li><span class="arrow"></span> Direct sales of branded merchandise, focusing mainly on artistic items: artworks, decor and accessories. </li>
+          <li><span class="arrow"></span> Commissioned project work for creative institutions such as galleries, museums and institutions.</li>
+        </ul>
+        <p class="black">As a cooperative, profits and surpluses are reinvested back into Potluck to help sustain the cooperative. This way we can continue to bring your projects to life.</p>
+        <small>*Membership fees are billed annually.</small>
+      </div>
+    </div>
+
+
+    <footer></footer>
+
+  </div>
+
+<script>
+
+  document.body.addEventListener('scroll', function(e) {
+    if (this.scrollTop > 60) {
+      document.querySelector('header nav').classList.add('scroll')
+    } else {
+      document.querySelector('header nav').classList.remove('scroll')
+    }
+  })
+
+</script>
+
+<noscript>
+</noscript>
+
+</body>
+</html>

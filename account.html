@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="en-GB" class="account">
+<head>
+
+  <title>Potluck Home</title>
+  <link rel="stylesheet" href="css/style.css">
+  <meta name="viewport" content="width=device-width">
+  <meta charset="utf-8">
+  <link rel="preload" href="https://api.sheety.co/ca5d019c-677f-4edc-b9d8-be4e81619389" as="fetch">
+  <script src="base.js"></script>
+  <script type="text/javascript" src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.3.1/jquery.min.js"></script>
+
+  <link rel="icon" sizes="192x192" href="assets/potluckicon.png">
+  <link rel="canonical" href="https://potluckk.netlify.com">
+  <meta name="og:url" content="https://potluckk.netlify.com"/>
+  <meta name="og:type" content="website"/>
+  <meta name="og:title" content="Potluck"/>
+  <meta name="og:image" content="assets/potluckicon.png"/>
+  <meta name="og:site_name" content="Potluck"/>
+  <meta name="og:description" content="Creative cooperative to pursue passion projects"/>
+
+  <!-- Developed by David Valente davidvalente.netlify.com -->
+
+  <script>
+    var projects = null
+    var contributed = ['Asimo', 'Dog House']
+
+    $(document).ready(function() {
+      $.getJSON('https://api.sheety.co/1c0331a8-9d4b-4bdc-9cc6-a0bdc7204392', function(data) {
+        projects = data;
+        for (var i = 0; i < projects.length; i++) {
+          for (var j = 0; j < contributed.length; j++) {
+            if (projects[i].title == contributed[j]) {
+              let container = document.createElement('div')
+                  container.classList.add('project-container')
+              let imageContainer = document.createElement('div')
+                  imageContainer.classList.add('image-container')
+              let image = document.createElement('img')
+                  image.classList.add('image')
+                  image.src = 'images/' + projects[i].hero
+                  imageContainer.appendChild(image)
+              let title = document.createElement('div')
+                  title.classList.add('title')
+                  title.innerText = projects[i].title
+              let description = document.createElement('div')
+                  description.classList.add('description')
+                  description.innerText = projects[i].description
+              container.appendChild(imageContainer)
+              container.appendChild(title)
+              container.appendChild(description)
+              document.querySelector('.credited-projects-container .projects').appendChild(container)
+            }
+          }
+        }
+
+      })
+    })
+  </script>
+
+</head>
+
+<body>
+
+  <div class="pl-wrapper">
+
+    <header>
+      <nav></nav>
+    </header>
+
+    <div class="content-container">
+      <div class="sidebar">
+        <div class="fixed">
+          <img src="images/about — ASHLEY NI YANG.jpeg" alt="about — ASHLEY NI YANG.jpeg" class="image">
+          <div class="name">Ashley Yang</div>
+          <div class="location">London, UK</div>
+          <div class="bio">I'm a Creative Strategist, a part-time image maker/photographer, and a food enthusiast who regularly partakes in the ever-changing gastronomic culinary world through eating  (a lot).</div>
+          <button onclick="document.querySelector('html').classList.toggle('edit')">Edit Profile</button>
+        </div>
+      </div>
+
+      <div class="content">
+
+        <div class="header">
+          <h2>My Work</h2>
+          <button>New Project</button>
+        </div>
+
+        <div class="project">
+          <div class="image-container" onclick="window.location.href = 'elements-ashley-yang.html'">
+            <img src="images/_L6A8538-2.jpg" alt="" class="image">
+          </div>
+          <div class="description">
+            <div class="name">Elements</div>
+            <div class="category">Photography</div>
+          </div>
+        </div>
+
+        <div class="project">
+          <div class="image-container">
+            <img src="images/10600032.jpeg" alt="images/" class="image">
+          </div>
+          <div class="description">
+            <div class="name">Travel Photography</div>
+            <div class="category">Photography</div>
+          </div>
+        </div>
+
+        <div class="credited-projects-container">
+          <div class="header">
+            <h2>My Credited Projects</h2>
+            <button>Look for me →</button>
+          </div>
+          <div class="projects">
+            
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+    <footer></footer>
+
+  </div>
+
+<script></script>
+
+<noscript>
+</noscript>
+
+</body>
+</html>
+

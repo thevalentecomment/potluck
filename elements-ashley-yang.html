@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="en-GB" class="project-page">
+<head>
+
+<title>Potluck Elements by Ashley Yang</title>
+<link rel="stylesheet" href="css/style.css">
+<meta name="viewport" content="width=device-width">
+<meta charset="utf-8">
+<link rel="preload" href="https://api.sheety.co/ca5d019c-677f-4edc-b9d8-be4e81619389" as="fetch">
+<script src="base.js"></script>
+<script type="text/javascript" src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.3.1/jquery.min.js"></script>
+
+<link rel="icon" sizes="192x192" href="assets/potluckicon.png">
+<link rel="canonical" href="https://potluckk.netlify.com">
+<meta name="og:url" content="https://potluckk.netlify.com"/>
+<meta name="og:type" content="website"/>
+<meta name="og:title" content="Potluck"/>
+<meta name="og:image" content="assets/potluckicon.png"/>
+<meta name="og:site_name" content="Potluck"/>
+<meta name="og:description" content="Creative cooperative to pursue passion projects"/>
+
+<!-- Developed by David Valente davidvalente.netlify.com -->
+
+<script>
+  var projects = null
+  var random = []
+  var increment = 1
+  var counter = 0
+
+  $(document).ready(function() {
+    $.getJSON('https://api.sheety.co/1c0331a8-9d4b-4bdc-9cc6-a0bdc7204392', function(data) {
+      projects = data;
+
+      do {
+        let a = Math.floor(Math.random() * Math.floor(projects.length))
+        if (!random.includes(a) && projects[a].status == '100%' && increment < 30) {
+          let item = document.createElement('div')
+              item.classList.add('item')
+          let image = document.createElement('img')
+              image.classList.add('image')
+              image.src = 'images/' + projects[a].hero
+          let title = document.createElement('div')
+              title.classList.add('title')
+              title.innerText = projects[a].title
+
+          item.appendChild(image)
+          item.appendChild(title)
+
+          document.querySelector('.suggested-projects .item-container').appendChild(item)
+          random.push(a)
+          counter++
+        }
+
+        increment++
+      } while (counter < 3)
+    })
+  })
+</script>
+
+</head>
+
+<body>
+
+  <div class="pl-wrapper">
+
+    <header>
+      <nav></nav>
+    </header>
+
+    <div class="header-container">
+      <div class="name">Elements</div>
+      <div class="owner">Ashley Yang</div>
+      <div class="category">Photography</div>
+    </div>
+
+    <div class="hero-container">
+      <div class="hero">
+        <div class="text">
+          <div class="date">01/05</div>
+          <div class="caption">Ashley Yang<br>London, 2019</div>
+        </div>
+        <div class="image">
+          <img src="images/_L6A8538-2.jpg">
+        </div>
+      </div>
+    </div>
+
+    <div class="about-container">
+      <div class="title">About</div>
+      <div class="text">
+        <p>If you are not Chinese and are unexpectedly offered a chicken’s foot, the first — and very reasonable — question that may occur to you is not just how it should be eaten but why. A chicken’s foot is a tiny, fiddly thing, devoid of meat: barely more than a few prongs of bone and cartilage encased in rubbery skin. Most westerners are unlikely to find chicken feet on their plate. But in China, chicken feet are a great delicacy, along with duck’s tongue, shark’s fin and a host of other marginal animal parts. The traditional western view was that the Chinese ate lots of weird stuff, perhaps out of poverty and desperation. It’s certainly true that in general, and with notable regional variations, the Chinese eat a dazzling range of what many westerners would consider pretty extreme offal. But the idea that this is the food of desperation is extremely misleading. Beyond the universal concepts of avoiding waste and maximising nutrition, the Chinese have some culturally specific reasons for eating ingredients that others discard.</p>
+        <p>As a Chinese person who grew up in Australia and now resides in the UK, my relationship with Chinese food intensified. The general misconception of my home country's food not only saddened me, but it also angered me. Inspired by Ikebana, the Japanese art of flower arrangement, I photographed Chinese ingredients and delicacies to show their unequivocal beauty. I want to show others my perspective on Chinese food, to show others how precious Chinese food is to me. </p>
+      </div>
+    </div>
+
+    <div class="suggested-projects">
+      <h2>Suggested Projects</h2>
+      <div class="item-container"></div>
+    </div>
+
+
+    <footer></footer>
+
+  </div>
+
+<script>
+</script>
+
+<noscript>
+</noscript>
+
+</body>
+</html>

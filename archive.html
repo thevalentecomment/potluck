@@ -1,0 +1,305 @@
+<!doctype html>
+<html lang="en-GB" class="archive">
+<head>
+
+<title>Potluck Archive</title>
+<link rel="stylesheet" href="css/style.css">
+<meta name="viewport" content="width=device-width">
+<meta charset="utf-8">
+<link rel="preload" href="https://api.sheety.co/ca5d019c-677f-4edc-b9d8-be4e81619389" as="fetch">
+<script src="base.js"></script>
+<script type="text/javascript" src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.3.1/jquery.min.js"></script>
+
+<link rel="icon" sizes="192x192" href="assets/potluckicon.png">
+<link rel="canonical" href="https://potluckk.netlify.com">
+<meta name="og:url" content="https://potluckk.netlify.com"/>
+<meta name="og:type" content="website"/>
+<meta name="og:title" content="Potluck"/>
+<meta name="og:image" content="assets/potluckicon.png"/>
+<meta name="og:site_name" content="Potluck"/>
+<meta name="og:description" content="Creative cooperative to pursue passion projects"/>
+
+<!-- Developed by David Valente davidvalente.netlify.com -->
+
+<script>
+
+	var projects = null
+	var categories = []
+	var filters = []
+	var years = []
+
+	$(document).ready(function() {
+		$.getJSON('https://api.sheety.co/1c0331a8-9d4b-4bdc-9cc6-a0bdc7204392', function(data) {
+			projects = data;
+			for (var i = 0; i < projects.length; i++) {
+				if (projects[i].category) {categories.push(projects[i].category)}
+				if (projects[i].medium && projects[i].status == '100%') {filters.push(projects[i].medium)}
+				if (projects[i].date) {years.push(projects[i].date)}
+				if (projects[i].status == '100%') {
+					let img = document.createElement('img')
+						img.src = 'images/' + projects[i].hero
+						img.setAttribute('pl-category', projects[i].category)
+						img.setAttribute('pl-medium', projects[i].medium || '')
+						img.setAttribute('pl-year', projects[i].date || '')
+						img.addEventListener('mouseover', function() {
+							document.querySelector('.content').classList.add('hover')
+						})
+						img.addEventListener('mouseout', function() {
+							document.querySelector('.content').classList.remove('hover')
+						})
+					document.querySelector('.content').appendChild(img)
+					if (projects[i].title == 'Hong Kong: Hip-hop and Rebellious Youth') {
+						img.addEventListener('click', function() {
+							window.location.href = 'hip-hop-and-rebellious-youth.html'
+						})
+					}
+					if (projects[i].title == 'National Gymnastics') {
+						img.addEventListener('click', function() {
+							window.location.href = 'national-gymnastics.html'
+						})
+					}
+					// img.onerror = function() {
+					// 	this.parentNode.removeChild(this)
+					// }
+				}
+			}
+			categories = removeDups(categories)
+
+			for (var i = 0; i < categories.length; i++) {
+				let label = document.createElement('label')
+				let checkbox = document.createElement('input')
+						checkbox.type = 'checkbox'
+						checkbox.setAttribute('pl-checked', categories[i].replace(/ /g,''))
+				let span = document.createElement('span')
+						span.innerText = categories[i]
+				label.appendChild(checkbox)
+				label.appendChild(span)
+				label.addEventListener('click', function() { filterDOM() })
+				document.querySelector('.filter-container .filters').appendChild(label)
+			}
+
+			filters = removeDups(filters)
+
+			for (var i = 0; i < filters.length; i++) {
+				let label = document.createElement('label')
+				let checkbox = document.createElement('input')
+						checkbox.type = 'checkbox'
+						checkbox.setAttribute('pl-checked', filters[i].replace(/ /g,''))
+				let span = document.createElement('span')
+						span.innerText = filters[i]
+				label.appendChild(checkbox)
+				label.appendChild(span)
+				label.addEventListener('click', function() { filterDOMAdv() })
+				document.querySelector('.advanced-filter-container .filter-wrapper .filters').appendChild(label)
+			}
+
+			years = removeDups(years)
+
+			for (var i = 0; i < years.length; i++) {
+				let label = document.createElement('label')
+				let checkbox = document.createElement('input')
+						checkbox.type = 'checkbox'
+						checkbox.setAttribute('pl-checked', years[i].replace(/ /g,''))
+				let span = document.createElement('span')
+						span.innerText = years[i]
+				label.appendChild(checkbox)
+				label.appendChild(span)
+				label.addEventListener('click', function() { filterDOMAdvYear() })
+				document.querySelector('.year-container .year-filters').appendChild(label)
+			}
+
+		})
+
+		$(window).bind('mousewheel', function(event) {
+			if (event.originalEvent.wheelDelta >= 0) {
+				$('.filter-container').removeClass('hide')
+			}
+			else {
+				$('.filter-container').addClass('hide')
+			}
+		});
+
+	})
+
+
+	function removeDups(names) {
+	  let unique = {};
+	  names.forEach(function(i) {
+	    if(!unique[i]) {
+	      unique[i] = true;
+	    }
+	  });
+	  return Object.keys(unique);
+	}
+
+	
+
+</script>
+
+</head>
+
+<body>
+
+	<div class="pl-wrapper">
+
+		<header>
+			<nav></nav>
+
+			<div class="filter-container">
+				<div class="filters main"></div>
+				<div class="advanced-filter-container">
+					<button onclick="document.querySelector('.filter-wrapper').classList.toggle('open');document.querySelector('.advanced-filter-container button .icon').classList.toggle('close')">Filter <span class="icon">⊕</span></button>
+					<div class="filter-wrapper">
+						<div class="title">Medium</div>
+						<div class="filters"></div>
+						<div class="year-container">
+							<button onclick="document.querySelector('.year-filters').classList.toggle('open');document.querySelector('.year-container button .icon').classList.toggle('close')">
+								<span class="text">Year</span>
+								<span class="icon">⊕</span>
+							</button>
+							<div class="year-filters">
+								
+							</div>
+						</div>
+					</div>
+				</div>
+			</div>
+		</header>
+
+		<div class="content-wrapper">
+			<div class="content"></div>
+		</div>
+
+		<footer></footer>
+
+	</div>
+
+<script>
+
+	function filterDOM() {
+		clearMediumFilter()
+		clearYearFilter()
+		let checkedItems = []
+		let checked = document.querySelectorAll('.filters input:checked + span')
+		for (var i = 0; i < checked.length; i++) {
+			checkedItems.push(checked[i].innerText.toString())
+		}
+		let items = document.querySelectorAll('.content img')
+
+		for (var i = 0; i < items.length; i++) {
+			items[i].style.display = 'none'
+			items[i].classList.remove('new')
+		}
+
+		if (checked.length == 0) {
+			for (var i = 0; i < items.length; i++) {
+				items[i].style.display = 'block'
+				items[i].classList.add('new')
+			}
+			return;
+		}
+
+		for (var i = 0; i < checkedItems.length; i++) {
+			for (var j = 0; j < items.length; j++) {
+				if (checkedItems[i] == items[j].getAttribute('pl-category')) {
+					items[j].style.display = 'block'
+					items[i].classList.add('new')
+					console.log(checkedItems[i] + items[j].getAttribute('pl-category'))
+				}
+			}
+		}
+	}
+
+	function filterDOMAdv() {
+		clearMainFilter()
+		clearYearFilter()
+		let checkedItems = []
+		let checked = document.querySelectorAll('.advanced-filter-container .filter-wrapper>.filters input:checked + span')
+		for (var i = 0; i < checked.length; i++) {
+			checkedItems.push(checked[i].innerText.toString())
+		}
+		let items = document.querySelectorAll('.content img')
+
+		for (var i = 0; i < items.length; i++) {
+			items[i].style.display = 'none'
+			items[i].classList.remove('new')
+		}
+
+		if (checked.length == 0) {
+			for (var i = 0; i < items.length; i++) {
+				items[i].style.display = 'block'
+				items[i].classList.add('new')
+			}
+			return;
+		}
+
+		for (var i = 0; i < checkedItems.length; i++) {
+			for (var j = 0; j < items.length; j++) {
+				if (checkedItems[i] == items[j].getAttribute('pl-medium')) {
+					items[j].style.display = 'block'
+					items[i].classList.add('new')
+				}
+			}
+		}
+	}
+
+	function filterDOMAdvYear() {
+		clearMainFilter()
+		clearMediumFilter()
+		let checkedItems = []
+		let checked = document.querySelectorAll('.year-container .year-filters input:checked + span')
+		for (var i = 0; i < checked.length; i++) {
+			checkedItems.push(checked[i].innerText.toString())
+		}
+		let items = document.querySelectorAll('.content img')
+
+		for (var i = 0; i < items.length; i++) {
+			items[i].style.display = 'none'
+			items[i].classList.remove('new')
+		}
+
+		if (checked.length == 0) {
+			for (var i = 0; i < items.length; i++) {
+				items[i].style.display = 'block'
+				items[i].classList.add('new')
+			}
+			return;
+		}
+
+		for (var i = 0; i < checkedItems.length; i++) {
+			for (var j = 0; j < items.length; j++) {
+				if (checkedItems[i] == items[j].getAttribute('pl-year')) {
+					items[j].style.display = 'block'
+					items[i].classList.add('new')
+				}
+			}
+		}
+	}
+
+
+	function clearMainFilter() {
+		let labels = document.querySelectorAll('.filters.main>label input')
+		for (var i = 0; i < labels.length; i++) {
+			labels[i].checked = false
+		}
+	}
+	function clearMediumFilter() {
+		let labels = document.querySelectorAll('.advanced-filter-container>.filter-wrapper>.filters label input')
+		for (var i = 0; i < labels.length; i++) {
+			labels[i].checked = false
+		}
+	}
+	function clearYearFilter() {
+		let labels = document.querySelectorAll('.advanced-filter-container .year-container label input')
+		for (var i = 0; i < labels.length; i++) {
+			labels[i].checked = false
+		}
+	}
+
+</script>
+
+<noscript>
+</noscript>
+
+</body>
+</html>

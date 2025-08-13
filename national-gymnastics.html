@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="en-GB" class="project-page">
+<head>
+
+<title>Potluck 국민체조 “National Gymnastics” by Gyuri Cloe Lee</title>
+<link rel="stylesheet" href="css/style.css">
+<meta name="viewport" content="width=device-width">
+<meta charset="utf-8">
+<link rel="preload" href="https://api.sheety.co/ca5d019c-677f-4edc-b9d8-be4e81619389" as="fetch">
+<script src="base.js"></script>
+<script type="text/javascript" src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.3.1/jquery.min.js"></script>
+
+<link rel="icon" sizes="192x192" href="assets/potluckicon.png">
+<link rel="canonical" href="https://potluckk.netlify.com">
+<meta name="og:url" content="https://potluckk.netlify.com"/>
+<meta name="og:type" content="website"/>
+<meta name="og:title" content="Potluck"/>
+<meta name="og:image" content="assets/potluckicon.png"/>
+<meta name="og:site_name" content="Potluck"/>
+<meta name="og:description" content="Creative cooperative to pursue passion projects"/>
+
+<!-- Developed by David Valente davidvalente.netlify.com -->
+
+<script>
+  var projects = null
+  var random = []
+  var increment = 1
+  var counter = 0
+
+  $(document).ready(function() {
+    $.getJSON('https://api.sheety.co/1c0331a8-9d4b-4bdc-9cc6-a0bdc7204392', function(data) {
+      projects = data;
+
+      do {
+        let a = Math.floor(Math.random() * Math.floor(projects.length))
+        if (!random.includes(a) && projects[a].status == '100%' && increment < 30) {
+          let item = document.createElement('div')
+              item.classList.add('item')
+          let image = document.createElement('img')
+              image.classList.add('image')
+              image.src = 'images/' + projects[a].hero
+          let title = document.createElement('div')
+              title.classList.add('title')
+              title.innerText = projects[a].title
+
+          item.appendChild(image)
+          item.appendChild(title)
+
+          document.querySelector('.suggested-projects .item-container').appendChild(item)
+          random.push(a)
+          counter++
+        }
+
+        increment++
+      } while (counter < 3)
+    })
+  })
+</script>
+
+</head>
+
+<body>
+
+  <div class="pl-wrapper">
+
+    <header>
+      <nav></nav>
+    </header>
+
+    <div class="header-container">
+      <div class="name">국민체조 “National Gymnastics”</div>
+      <div class="owner">Gyuri Cloe Lee</div>
+      <div class="category">Video</div>
+    </div>
+
+    <div class="hero-container">
+      <div class="hero">
+<!--         <div class="text">
+          <div class="date">01/05</div>
+          <div class="caption">Ashley Yang<br>London, 2019</div>
+        </div>
+        <div class="image">
+          <img src="images/">
+        </div> -->
+        <div class="video">
+        	<div style="padding:56.25% 0 0 0;position:relative;"><iframe src="https://player.vimeo.com/video/250555925" style="position:absolute;top:0;left:0;width:100%;height:100%;" frameborder="0" allow="autoplay; fullscreen" allowfullscreen></iframe></div><script src="https://player.vimeo.com/api/player.js"></script>
+        </div>
+      </div>
+    </div>
+
+    <div class="about-container">
+      <div class="title">About</div>
+      <div class="text">
+        <p>This film is in a way my attempt to reconnect with my Korean roots. I moved from Korea to the US when I was twelve, spending most of my teens indulging in American culture. I feel like I have a connection to Korea on a very deep level but at the same time it's hard for me to feel like I belong there, because I’ve been living in America for so long.</p>
+
+        <p>At college, I started as a painting major but soon decided to switch to animation. I feel like animating is more liberating; it's more forgiving. Painting is one canvas, you have to contain everything in one frame, but in animation you can be more free with storytelling. I try to show this liberating aspect of moving image in National Gymnastics. Whereas the actual morning routine is structured and the same every day, in my interpretation, images flash by of a dancing toy phone, a fish cut into pieces, girls are sitting in a classroom or a hand is tumbling down.</p>
+
+        <p>The seemingly random visuals stem from the fact that I don’t use a storyboard when I make videos. I just start drawing the pictures that pop up in my mind, later collaging them into digital frames. I think that nothing is completely random, even though I don't have a clear idea of what I’m doing. If I feel like drawing a decapitated fish, it still comes from my mind. There must be something within me that triggers me to draw that – whether they're memories or desires or just hunger.</p>
+
+        <p>The reason why I chose the national gymnastics is that I needed something more constructive, a structure to hold things together. That, and because it reminds me of my childhood. I liked how it would be relatable for many others. It is a very specific memory to a lot of Korean people. It's almost like a collective memory. Everybody will know what it is once they hear the rhythm. It's something that holds the older and younger generations together. It just stood out to me. The gymnastics, the gestures, the exercise routine that we did every morning as part of the morning meetings in elementary school. I still remember some of the movements.</p>
+      </div>
+    </div>
+
+    <div class="suggested-projects">
+      <h2>Suggested Projects</h2>
+      <div class="item-container"></div>
+    </div>
+
+
+    <footer></footer>
+
+  </div>
+
+<script>
+</script>
+
+<noscript>
+</noscript>
+
+</body>
+</html>

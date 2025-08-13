@@ -1,0 +1,236 @@
+<!doctype html>
+<html lang="en-GB" class="project-page">
+<head>
+
+  <title>Potluck Daisy Boy by AJ Knight</title>
+  <link rel="stylesheet" href="css/style.css">
+  <meta name="viewport" content="width=device-width">
+  <meta charset="utf-8">
+  <link rel="preload" href="https://api.sheety.co/ca5d019c-677f-4edc-b9d8-be4e81619389" as="fetch">
+  <script src="base.js"></script>
+  <script type="text/javascript" src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.3.1/jquery.min.js"></script>
+
+  <link rel="icon" sizes="192x192" href="assets/potluckicon.png">
+<link rel="canonical" href="https://potluckk.netlify.com">
+<meta name="og:url" content="https://potluckk.netlify.com"/>
+<meta name="og:type" content="website"/>
+<meta name="og:title" content="Potluck"/>
+<meta name="og:image" content="assets/potluckicon.png"/>
+<meta name="og:site_name" content="Potluck"/>
+<meta name="og:description" content="Creative cooperative to pursue passion projects"/>
+
+<!-- Developed by David Valente davidvalente.netlify.com -->
+
+  <script>
+    var projects = null
+    var random = []
+    var increment = 1
+    var counter = 0
+
+    $(document).ready(function() {
+      $.getJSON('https://api.sheety.co/1c0331a8-9d4b-4bdc-9cc6-a0bdc7204392', function(data) {
+          projects = data;
+
+          for (var i = 0; i < projects.length; i++) {
+            if (projects[i].title == 'Daisy Boy') {
+             let members = projects[i].members.split(',')
+             for (var i = 0; i < members.length; i++) {
+              let container = document.createElement('div')
+              container.classList.add('container')
+              let image = document.createElement('div')
+              image.classList.add('image')
+              let initials = document.createElement('div')
+              initials.classList.add('initials')
+              initials.innerText = members[i]
+              container.appendChild(image)
+              container.appendChild(initials)
+              document.querySelector('.header-container .members').appendChild(container)
+            }
+          }
+        }
+
+        do {
+          let a = Math.floor(Math.random() * Math.floor(projects.length))
+          if (!random.includes(a) && projects[a].status !== '100%' && increment < 30) {
+            let item = document.createElement('div')
+            item.classList.add('item')
+            let image = document.createElement('img')
+            image.classList.add('image')
+            image.src = 'images/' + projects[a].hero
+            let title = document.createElement('div')
+            title.classList.add('title')
+            title.innerText = projects[a].title
+
+            item.appendChild(image)
+            item.appendChild(title)
+
+            document.querySelector('.suggested-projects .item-container').appendChild(item)
+            random.push(a)
+            counter++
+          }
+
+          increment++
+        } while (counter < 3)
+      })
+    })
+  </script>
+
+</head>
+
+<body>
+
+  <div class="pl-wrapper">
+
+    <header>
+      <nav></nav>
+    </header>
+
+    <div class="header-container">
+      <div class="name">Daisy Boy</div>
+      <!-- <div class="owner">AJ Knight</div> -->
+      <div class="category">Film</div>
+      <div class="location">
+        <div class="city">Los Angeles, CA</div>
+        <div class="country">United States</div>
+      </div>
+      <div class="members">
+
+      </div>
+    </div>
+
+    <div class="status-container">
+      <div class="about">
+        <div class="text">Text refering to how far the progress is with the project. Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum.</div>
+        <div class="ctas">
+          <button class="CTA">Back this project</button>
+          <button class="CTA">Join this project</button>
+        </div>
+      </div>
+      <div class="status">
+        <div class="progress-container collaborators">
+          <h2>Collaborators</h2>
+          <div class="progress">
+            <div class="bar" style="width: 40%"></div>
+          </div>
+        </div>
+        <div class="progress-container">
+          <h2>Funding</h2>
+          <div class="progress">
+            <div class="bar" style="width: 15%"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="hero-container">
+      <div class="hero">
+        <div class="text">
+          <div class="date">01/04</div>
+          <div class="caption">AJ Knight<br>Los Angeles, 2019</div>
+        </div>
+        <div class="image">
+          <img src="images/origin.jpg">
+        </div>
+      </div>
+    </div>
+
+    <div class="about-container">
+      <div class="title">About</div>
+      <div class="text">
+        <p>It’s like Lizzie McGuire, but gay. Daisy Boy is a fearlessly queer coming-of-age web series about learning to love who you are. It’s the story of one unapologetically flamboyant hight school boy who is not afraid of anyone or anything.</p>
+        <p> What Daisy Boy adds to LGBTQ entertainment is a show about a gay boy who could just as easily be a bi girl, or a non-binary femme, or a jock who's been thinking about trying butt stuff," Knight says. "Learning to love all the different parts of yourself and figuring out how to share yourself with the world are struggles that people in every community go through. We all hide inside ourselves at some point. Daisy Boy shows what happens when the side of you that's terrified, and the side of you that is so fucking unapologetically you, bloom together.</p>
+      </div>
+    </div>
+
+    <div class="feedback-container">
+      <div class="inner">
+        <div class="title">
+          <div class="primary">Feedback</div>
+          <div class="secondary">We’d love to hear your opinion</div>
+        </div>
+        <div class="form">
+          <form name="feedback" netlify action="/form-success.html">
+            <textarea name="feedback" placeholder="Write here…"></textarea>
+            <button type="submit">Send</button>
+          </form>
+        </div>
+      </div>
+    </div>
+
+    <div class="updates-container">
+      <div class="updates-title">Updates</div>
+      <div class="timeline">
+
+        <div class="update">
+          <div class="date">
+            <div class="text">
+              <div class="time">10/05/2019</div>
+              <div class="name">Added by Nina Aragón</div>
+            </div>
+          </div>
+          <div class="content">
+            <div class="title">We have reached 20% funding of our goal! Here is a sneak peek to say thank you.</div>
+            <img src="images/Screenshot 2019-05-16 at 19.06.jpg" class="image">
+          </div>
+        </div>
+
+        <div class="update">
+          <div class="date">
+            <div class="text">
+              <div class="time">02/05/2019</div>
+              <div class="name">Added by John Stevens</div>
+            </div>
+          </div>
+          <div class="content">
+            <div class="title">Lorem ipsum Bla bla bla</div>
+            <div class="description">Lorem ipsum, or lipsum as it is sometimes known, is dummy text used in laying out print, graphic or web designs. The passage is attributed to an unknown typesetter in the 15th century who is thought to have scrambled parts of Cicero's De Finibus Bonorum et Malorum for use in a type specimen book.</div>
+          </div>
+        </div>
+
+        <div class="update">
+          <div class="date">
+            <div class="text">
+              <div class="time">01/05/2019</div>
+              <div class="name">Added by Nadine Smith</div>
+            </div>
+          </div>
+          <div class="content">
+            <div class="title">Filming has started!</div>
+            <img src="images/Screenshot 2019-05-16 at 19.10.jpg" class="image">
+          </div>
+        </div>
+
+        <div class="update">
+          <div class="date">
+            <div class="text">
+              <div class="time">25/04/2019</div>
+              <div class="name">Added by Nadine Smith</div>
+            </div>
+          </div>
+          <div class="content">
+            <div class="title">A note from the Team at Daisy Boy</div>
+            <img src="images/Screenshot 2019-05-16 at 19.08.jpg" class="image">
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <div class="suggested-projects">
+      <h2>More live Projects to support</h2>
+      <div class="item-container"></div>
+    </div>
+
+
+    <footer></footer>
+
+  </div>
+
+  <script>
+  </script>
+
+  <noscript>
+  </noscript>
+
+</body>
+</html>
